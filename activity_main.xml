@@ -1,0 +1,1227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#000000"
+        android:orientation="vertical"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="14dp">
+
+        <!-- Top Mode & Utility Bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="4dp"
+            android:paddingTop="4dp">
+
+            <TextView
+                android:id="@+id/btnToggleHistory"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:clickable="true"
+                android:contentDescription="History"
+                android:focusable="true"
+                android:gravity="center"
+                android:minWidth="48dp"
+                android:minHeight="48dp"
+                android:text="Hist"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnModeBasic"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="4dp"
+                android:clickable="true"
+                android:contentDescription="Basic calculator"
+                android:focusable="true"
+                android:gravity="center"
+                android:minWidth="48dp"
+                android:minHeight="48dp"
+                android:text="123"
+                android:textColor="#F05A5A"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnModeScientific"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="4dp"
+                android:clickable="true"
+                android:contentDescription="Scientific calculator"
+                android:focusable="true"
+                android:gravity="center"
+                android:minWidth="48dp"
+                android:minHeight="48dp"
+                android:text="f(x)"
+                android:textColor="#B0B0B5"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnModeExchange"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="4dp"
+                android:clickable="true"
+                android:contentDescription="Currency exchange"
+                android:focusable="true"
+                android:gravity="center"
+                android:minWidth="48dp"
+                android:minHeight="48dp"
+                android:text="₹/$"
+                android:textColor="#B0B0B5"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <ImageButton
+                android:id="@+id/btnOpenSettings"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:contentDescription="Settings"
+                android:focusable="true"
+                android:minWidth="48dp"
+                android:minHeight="48dp"
+                android:padding="10dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_settings" />
+        </LinearLayout>
+
+        <!-- CALCULATOR CONTAINER (BASIC + SCIENTIFIC) -->
+        <LinearLayout
+            android:id="@+id/calculatorContainer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <!-- Display Area -->
+            <TextView
+                android:id="@+id/tvExpression"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:ellipsize="start"
+                android:gravity="end|bottom"
+                android:maxLines="1"
+                android:paddingHorizontal="6dp"
+                android:textColor="#8E8E93"
+                android:textSize="20sp" />
+
+            <TextView
+                android:id="@+id/tvResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="10dp"
+                android:ellipsize="end"
+                android:gravity="end"
+                android:maxLines="1"
+                android:paddingHorizontal="6dp"
+                android:text="0"
+                android:textColor="#FFFFFF"
+                android:textSize="46sp" />
+
+            <!-- SCIENTIFIC EXTRA KEYS PANEL (Visible in Scientific Mode) -->
+            <GridLayout
+                android:id="@+id/scientificGrid"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:columnCount="4"
+                android:rowCount="4"
+                android:visibility="gone">
+
+                <!-- Sci Row 1 -->
+                <TextView
+                    android:id="@+id/btnAngleMode"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Degree or Radian"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="Deg"
+                    android:textColor="#F05A5A"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/btnSin"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Sine"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="sin"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/btnCos"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Cosine"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="cos"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/btnTan"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Tangent"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="tan"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp" />
+
+                <!-- Sci Row 2 -->
+                <TextView
+                    android:id="@+id/btnSquare"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Square"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="x²"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/btnCube"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Cube"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="x³"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/btnPowerY"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Power"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="x^y"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/btnSqrt"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Square root"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="√"
+                    android:textColor="#FFFFFF"
+                    android:textSize="18sp" />
+
+                <!-- Sci Row 3 -->
+                <TextView
+                    android:id="@+id/btnLn"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Natural log"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="ln"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/btnLog10"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Log base 10"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="log"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/btnFactorial"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Factorial"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="x!"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/btnInverse"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Reciprocal"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="1/x"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp" />
+
+                <!-- Sci Row 4 -->
+                <TextView
+                    android:id="@+id/btnPi"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Pi"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="π"
+                    android:textColor="#FFFFFF"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/btnEuler"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Euler constant"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="e"
+                    android:textColor="#FFFFFF"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/btnTenPower"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Ten power x"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="10^x"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/btnRand"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Random number"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="Rand"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp" />
+            </GridLayout>
+
+            <!-- Memory Row (mc, m+, m-, mr) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btnMc"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_marginHorizontal="6dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:contentDescription="Memory clear"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:minHeight="48dp"
+                    android:text="mc"
+                    android:textColor="#9A9AA0"
+                    android:textSize="17sp" />
+
+                <TextView
+                    android:id="@+id/btnMPlus"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_marginHorizontal="6dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:contentDescription="Memory add"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:minHeight="48dp"
+                    android:text="m+"
+                    android:textColor="#9A9AA0"
+                    android:textSize="17sp" />
+
+                <TextView
+                    android:id="@+id/btnMMinus"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_marginHorizontal="6dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:contentDescription="Memory subtract"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:minHeight="48dp"
+                    android:text="m-"
+                    android:textColor="#9A9AA0"
+                    android:textSize="17sp" />
+
+                <TextView
+                    android:id="@+id/btnMr"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_marginHorizontal="6dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:contentDescription="Memory recall"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:minHeight="48dp"
+                    android:text="mr"
+                    android:textColor="#9A9AA0"
+                    android:textSize="17sp" />
+            </LinearLayout>
+
+            <!-- Main Keypad Grid -->
+            <GridLayout
+                android:id="@+id/gridButtons"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="4"
+                android:rowCount="5">
+
+                <!-- Row 1 -->
+                <TextView
+                    android:id="@+id/btnClear"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="All clear"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="AC"
+                    android:textColor="#F05A5A"
+                    android:textSize="21sp" />
+
+                <TextView
+                    android:id="@+id/btnBackspace"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Backspace"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="⌫"
+                    android:textColor="#F05A5A"
+                    android:textSize="21sp" />
+
+                <TextView
+                    android:id="@+id/btnSign"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Plus minus"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="+/-"
+                    android:textColor="#F05A5A"
+                    android:textSize="21sp" />
+
+                <TextView
+                    android:id="@+id/btnDivide"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_operator"
+                    android:clickable="true"
+                    android:contentDescription="Divide"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="÷"
+                    android:textColor="#F05A5A"
+                    android:textSize="25sp" />
+
+                <!-- Row 2 -->
+                <TextView
+                    android:id="@+id/btn7"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Digit 7"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="7"
+                    android:textColor="#FFFFFF"
+                    android:textSize="25sp" />
+
+                <TextView
+                    android:id="@+id/btn8"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Digit 8"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="8"
+                    android:textColor="#FFFFFF"
+                    android:textSize="25sp" />
+
+                <TextView
+                    android:id="@+id/btn9"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Digit 9"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="9"
+                    android:textColor="#FFFFFF"
+                    android:textSize="25sp" />
+
+                <TextView
+                    android:id="@+id/btnMultiply"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_operator"
+                    android:clickable="true"
+                    android:contentDescription="Multiply"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="×"
+                    android:textColor="#F05A5A"
+                    android:textSize="25sp" />
+
+                <!-- Row 3 -->
+                <TextView
+                    android:id="@+id/btn4"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Digit 4"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="4"
+                    android:textColor="#FFFFFF"
+                    android:textSize="25sp" />
+
+                <TextView
+                    android:id="@+id/btn5"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Digit 5"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="5"
+                    android:textColor="#FFFFFF"
+                    android:textSize="25sp" />
+
+                <TextView
+                    android:id="@+id/btn6"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Digit 6"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="6"
+                    android:textColor="#FFFFFF"
+                    android:textSize="25sp" />
+
+                <TextView
+                    android:id="@+id/btnMinus"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_operator"
+                    android:clickable="true"
+                    android:contentDescription="Minus"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="-"
+                    android:textColor="#F05A5A"
+                    android:textSize="27sp" />
+
+                <!-- Row 4 -->
+                <TextView
+                    android:id="@+id/btn1"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Digit 1"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="1"
+                    android:textColor="#FFFFFF"
+                    android:textSize="25sp" />
+
+                <TextView
+                    android:id="@+id/btn2"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Digit 2"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="2"
+                    android:textColor="#FFFFFF"
+                    android:textSize="25sp" />
+
+                <TextView
+                    android:id="@+id/btn3"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Digit 3"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="3"
+                    android:textColor="#FFFFFF"
+                    android:textSize="25sp" />
+
+                <TextView
+                    android:id="@+id/btnPlus"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_operator"
+                    android:clickable="true"
+                    android:contentDescription="Plus"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="+"
+                    android:textColor="#F05A5A"
+                    android:textSize="27sp" />
+
+                <!-- Row 5 -->
+                <TextView
+                    android:id="@+id/btnPercent"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Percent"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="%"
+                    android:textColor="#FFFFFF"
+                    android:textSize="21sp" />
+
+                <TextView
+                    android:id="@+id/btn0"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Digit zero"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="0"
+                    android:textColor="#FFFFFF"
+                    android:textSize="25sp" />
+
+                <TextView
+                    android:id="@+id/btnDot"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Decimal point"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="."
+                    android:textColor="#FFFFFF"
+                    android:textSize="25sp" />
+
+                <TextView
+                    android:id="@+id/btnEquals"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_equals"
+                    android:clickable="true"
+                    android:contentDescription="Equals"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="="
+                    android:textColor="#FFFFFF"
+                    android:textSize="27sp" />
+            </GridLayout>
+        </LinearLayout>
+
+        <!-- CURRENCY EXCHANGE CONTAINER (Visible in ₹/$ Mode) -->
+        <LinearLayout
+            android:id="@+id/exchangeContainer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:paddingHorizontal="6dp"
+                android:text="Exchange rate"
+                android:textColor="#FFFFFF"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <!-- Source Currency Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_history_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvFromCurrencyName"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="US Dollar  USD"
+                        android:textColor="#FFFFFF"
+                        android:textSize="17sp" />
+
+                    <TextView
+                        android:id="@+id/btnCycleFromCurrency"
+                        android:layout_width="88dp"
+                        android:layout_height="48dp"
+                        android:clickable="true"
+                        android:contentDescription="Change source currency"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:minWidth="48dp"
+                        android:minHeight="48dp"
+                        android:text="Change ›"
+                        android:textColor="#F05A5A"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvFromAmount"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="end"
+                    android:text="1"
+                    android:textColor="#FFFFFF"
+                    android:textSize="34sp" />
+            </LinearLayout>
+
+            <!-- Target Currency Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_history_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvToCurrencyName"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Indian Rupee  INR"
+                        android:textColor="#FFFFFF"
+                        android:textSize="17sp" />
+
+                    <TextView
+                        android:id="@+id/btnCycleToCurrency"
+                        android:layout_width="88dp"
+                        android:layout_height="48dp"
+                        android:clickable="true"
+                        android:contentDescription="Change target currency"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:minWidth="48dp"
+                        android:minHeight="48dp"
+                        android:text="Change ›"
+                        android:textColor="#F05A5A"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvToAmount"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="end"
+                    android:text="92.9711"
+                    android:textColor="#F05A5A"
+                    android:textSize="34sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvRateInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:text="1 USD = 92.9711 INR"
+                android:textColor="#8E8E93"
+                android:textSize="13sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <!-- Exchange Keypad -->
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="4"
+                android:rowCount="4">
+
+                <!-- Ex Row 1 -->
+                <TextView
+                    android:id="@+id/btnEx7"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Exchange 7"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="7"
+                    android:textColor="#FFFFFF"
+                    android:textSize="24sp" />
+
+                <TextView
+                    android:id="@+id/btnEx8"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Exchange 8"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="8"
+                    android:textColor="#FFFFFF"
+                    android:textSize="24sp" />
+
+                <TextView
+                    android:id="@+id/btnEx9"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Exchange 9"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="9"
+                    android:textColor="#FFFFFF"
+                    android:textSize="24sp" />
+
+                <TextView
+                    android:id="@+id/btnExClear"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Exchange clear"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="AC"
+                    android:textColor="#F05A5A"
+                    android:textSize="21sp" />
+
+                <!-- Ex Row 2 -->
+                <TextView
+                    android:id="@+id/btnEx4"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Exchange 4"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="4"
+                    android:textColor="#FFFFFF"
+                    android:textSize="24sp" />
+
+                <TextView
+                    android:id="@+id/btnEx5"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Exchange 5"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="5"
+                    android:textColor="#FFFFFF"
+                    android:textSize="24sp" />
+
+                <TextView
+                    android:id="@+id/btnEx6"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Exchange 6"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="6"
+                    android:textColor="#FFFFFF"
+                    android:textSize="24sp" />
+
+                <TextView
+                    android:id="@+id/btnExBack"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Exchange backspace"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="⌫"
+                    android:textColor="#F05A5A"
+                    android:textSize="21sp" />
+
+                <!-- Ex Row 3 -->
+                <TextView
+                    android:id="@+id/btnEx1"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Exchange 1"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="1"
+                    android:textColor="#FFFFFF"
+                    android:textSize="24sp" />
+
+                <TextView
+                    android:id="@+id/btnEx2"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Exchange 2"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="2"
+                    android:textColor="#FFFFFF"
+                    android:textSize="24sp" />
+
+                <TextView
+                    android:id="@+id/btnEx3"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Exchange 3"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="3"
+                    android:textColor="#FFFFFF"
+                    android:textSize="24sp" />
+
+                <TextView
+                    android:id="@+id/btnExSwap"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_operator"
+                    android:clickable="true"
+                    android:contentDescription="Swap currencies"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="⇅"
+                    android:textColor="#F05A5A"
+                    android:textSize="24sp" />
+
+                <!-- Ex Row 4 -->
+                <TextView
+                    android:id="@+id/btnEx00"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Double zero"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="00"
+                    android:textColor="#FFFFFF"
+                    android:textSize="22sp" />
+
+                <TextView
+                    android:id="@+id/btnEx0"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Exchange zero"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="0"
+                    android:textColor="#FFFFFF"
+                    android:textSize="24sp" />
+
+                <TextView
+                    android:id="@+id/btnExDot"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_dark"
+                    android:clickable="true"
+                    android:contentDescription="Exchange dot"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="."
+                    android:textColor="#FFFFFF"
+                    android:textSize="24sp" />
+
+                <TextView
+                    android:id="@+id/btnExConvert"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/bg_btn_equals"
+                    android:clickable="true"
+                    android:contentDescription="Convert currency"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="="
+                    android:textColor="#FFFFFF"
+                    android:textSize="26sp" />
+            </GridLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- History Overlay Card -->
+    <LinearLayout
+        android:id="@+id/historyPanel"
+        android:layout_width="270dp"
+        android:layout_height="430dp"
+        android:layout_gravity="start|bottom"
+        android:layout_marginStart="16dp"
+        android:layout_marginBottom="18dp"
+        android:background="@drawable/bg_history_card"
+        android:clickable="true"
+        android:elevation="12dp"
+        android:focusable="true"
+        android:orientation="vertical"
+        android:padding="14dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvHistoryDate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:text="2026.11.29"
+            android:textColor="#E06C6C"
+            android:textSize="14sp" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="10dp"
+            android:layout_weight="1">
+
+            <TextView
+                android:id="@+id/tvHistoryList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="end"
+                android:lineSpacingExtra="6dp"
+                android:text="No history yet"
+                android:textColor="#D1D1D6"
+                android:textSize="18sp" />
+        </ScrollView>
+
+        <TextView
+            android:id="@+id/btnClearHistory"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="#3A1C1C"
+            android:clickable="true"
+            android:contentDescription="Clear history"
+            android:focusable="true"
+            android:gravity="center"
+            android:minHeight="48dp"
+            android:text="Clear history"
+            android:textColor="#F05A5A"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+</FrameLayout>
